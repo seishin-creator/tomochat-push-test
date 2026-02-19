@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TomoChat通知テスト</title>
+    <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+    <script>
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(function(OneSignal) {
+        OneSignal.init({
+          appId: "f0c8e35d-4eb1-4edc-9212-2f1103453af2", 
+        });
+      });
+    </script>
+</head>
+<body>
+    <h1>TomoChat通知テスト</h1>
+    <p>下のボタンを押して、通知を許可してください。</p>
+    <button onclick="OneSignalDeferred.push(async (OneSignal) => { await OneSignal.User.PushSubscription.optIn(); });">
+        通知を受け取る（許可）
+    </button>
+</body>
+</html>
